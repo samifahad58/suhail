@@ -6,8 +6,6 @@ An integrated Governance, Risk & Compliance (GRC) platform for cybersecurity ris
 
 ![Django](https://img.shields.io/badge/Django-4.2-green)
 ![React](https://img.shields.io/badge/React-19-blue)
-![Tests](https://img.shields.io/badge/Tests-324%20passing-brightgreen)
-![Coverage](https://img.shields.io/badge/Coverage-73%25-yellow)
 ![License](https://img.shields.io/badge/License-Proprietary-red)
 
 ---
@@ -89,14 +87,14 @@ make migrate && make seed
 - Refresh token rotation + blacklisting
 - CSP headers + Permissions-Policy
 - RBAC (7 roles) + object-level permissions
-- Automated audit trail (14 models)
+- Automated audit trail
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting.
 
 ## Testing
 
 ```bash
-# Backend: 324 tests, 73% coverage
+# Run backend tests with coverage
 cd backend && pytest --cov=risks
 
 # Frontend: Vitest
