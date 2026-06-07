@@ -44,7 +44,7 @@ tzdata==2025.3
 Faker==40.13.0
 
 # %% Testing %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-pytest>=7.0           # Test runner
+pytest>=9.0.3           # Test runner
 pytest-django>=4.5    # Django integration for pytest
 factory-boy>=3.3      # Test fixtures / model factories
 pytest-cov>=4.0       # Coverage reporting
