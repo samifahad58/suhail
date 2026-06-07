@@ -63,4 +63,4 @@ dj-database-url==3.1.2    # Parse DATABASE_URL environment variable
 pdfplumber==0.11.9
 
 # %% Observability %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-sentry-sdk[django]>=2.0   # Error tracking + performance monitoring
+sentry-sdk[django]>=2.61.1   # Error tracking + performance monitoring
