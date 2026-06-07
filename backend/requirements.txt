@@ -3,7 +3,7 @@
 # Django stack — do NOT add Flask or unrelated packages here
 
 # %% Core Django %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Django==5.2.14
+Django==6.0.6
 asgiref==3.11.1
 sqlparse==0.5.5
 
