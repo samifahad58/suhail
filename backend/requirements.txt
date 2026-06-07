@@ -23,7 +23,7 @@ django-csp==4.0              # Content-Security-Policy headers (T-105)
 # %% Database %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 # mysqlclient needs C headers — use PyMySQL (pure Python) for Railway/cloud
 PyMySQL==1.1.2
-django-redis==6.0.0          # Redis cache backend (used when REDIS_URL is set)
+django-redis==7.0.0          # Redis cache backend (used when REDIS_URL is set)
 cryptography==46.0.7   # Required by PyMySQL for caching_sha2_password auth (MySQL 8+)
 
 # %% Excel / CSV %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
