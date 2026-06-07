@@ -1,0 +1,12 @@
+[run]
+source = risks
+
+[report]
+omit =
+    # Barrel re-export stubs — no testable logic
+    */views/risk_views.py
+    */views/policy_workflow_views.py
+    # Migration files
+    */migrations/*
+    # Management commands
+    */management/*

@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode (add .dark to html to enable dark: utilities) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* CRMS – Light & Dark theme via Tailwind dark: */
+@layer base {
+  html {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply m-0 min-h-screen antialiased;
+    @apply bg-slate-50 text-slate-800;
+    @apply dark:bg-slate-950 dark:text-slate-100;
+    background-image: none;
+  }
+  body.dark-bg-gradient {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(6, 182, 212, 0.08), transparent);
+  }
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(6, 182, 212, 0.08), transparent);
+  }
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+/* RTL for Arabic */
+[dir='rtl'] {
+  text-align: right;
+}
+
+[dir='ltr'] {
+  text-align: left;
+}
+
+/* ── T-602: Accessibility — Focus indicators ────────────────────────────────── */
+@layer base {
+  /*
+   * Keyboard focus ring: visible only when navigating with keyboard (focus-visible),
+   * hidden on mouse click. This satisfies WCAG 2.4.7 (Focus Visible) at level AA.
+   */
+  *:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Suppress the default outline for mouse users without losing keyboard access */
+  *:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /*
+   * sr-only — visually hidden but readable by screen readers.
+   * Tailwind already provides this class; listed here as documentation.
+   */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Skip-nav link — visible only on focus (keyboard) */
+  .skip-nav {
+    @apply sr-only;
+  }
+  .skip-nav:focus-visible {
+    position: fixed;
+    top: 1rem;
+    inset-inline-start: 1rem;
+    z-index: 9999;
+    width: auto;
+    height: auto;
+    padding: 0.5rem 1rem;
+    clip: auto;
+    overflow: auto;
+    white-space: normal;
+    border-radius: 0.5rem;
+    @apply bg-blue-600 text-white font-semibold shadow-xl;
+    outline: 2px solid #1d4ed8;
+  }
+}
+
+/* Scrollbar */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(71, 85, 105, 0.6) transparent;
+  }
+  .dark * {
+    scrollbar-color: rgba(71, 85, 105, 0.6) transparent;
+  }
+}
+
+/* ── Login page — solid background ──────────────────────────────────────────── */
+@layer components {
+  .login-bg {
+    background: #0f172a;
+  }
+}
+
+/* ── Page enter animation ────────────────────────────────────────────────────── */
+@layer components {
+  .page-enter {
+    animation: page-enter 0.3s ease-out both;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Toast fade-in ────────────────────────────────────────────────────────────── */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.25s ease-out both;
+  }
+}
+
+/* ── Card hover lift ─────────────────────────────────────────────────────────── */
+@layer components {
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+}
+
+/* ── Critical badge ──────────────────────────────────────────────────────────── */
+@layer components {
+  .badge-critical {
+    @apply inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-900/40 dark:text-red-300;
+  }
+  .badge-high {
+    @apply inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-orange-700 dark:bg-orange-900/40 dark:text-orange-300;
+  }
+  .badge-medium {
+    @apply inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:bg-amber-900/40 dark:text-amber-300;
+  }
+  .badge-low {
+    @apply inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300;
+  }
+}
+
+/* ── Table enhanced ──────────────────────────────────────────────────────────── */
+@layer components {
+  .table-enhanced {
+    @apply w-full text-sm;
+  }
+  .table-enhanced thead tr {
+    @apply border-b border-slate-200 dark:border-slate-700;
+  }
+  .table-enhanced thead th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400;
+  }
+  .table-enhanced tbody tr {
+    @apply border-b border-slate-100 dark:border-slate-800/60 transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/40;
+  }
+  .table-enhanced tbody td {
+    @apply px-4 py-3 text-slate-700 dark:text-slate-300;
+  }
+  /* Status row accent via data attribute: <tr data-status="critical"> */
+  .table-enhanced tbody tr[data-status='critical'] {
+    @apply border-s-2 border-s-red-500;
+  }
+  .table-enhanced tbody tr[data-status='high'] {
+    @apply border-s-2 border-s-orange-400;
+  }
+  .table-enhanced tbody tr[data-status='medium'] {
+    @apply border-s-2 border-s-amber-400;
+  }
+  .table-enhanced tbody tr[data-status='low'] {
+    @apply border-s-2 border-s-emerald-400;
+  }
+}

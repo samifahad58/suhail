@@ -1,0 +1,79 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grc-space-10);
+}
+
+.dashboard__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grc-space-6);
+}
+
+.dashboard__kpi {
+  background: var(--grc-bg-elevated);
+  padding: var(--grc-space-6);
+  border-radius: var(--grc-radius-lg);
+  border: 1px solid var(--grc-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: box-shadow 0.2s;
+}
+
+.dashboard__kpi:hover {
+  box-shadow: var(--grc-shadow);
+}
+
+.dashboard__kpi-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grc-space-1);
+}
+
+.dashboard__kpi-label {
+  font-size: 0.875rem;
+  color: var(--grc-text-secondary);
+}
+
+.dashboard__kpi-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--grc-text-primary);
+}
+
+.dashboard__kpi-icon {
+  opacity: 0.9;
+}
+
+.dashboard__kpi--danger .dashboard__kpi-icon {
+  color: var(--grc-danger);
+}
+
+.dashboard__kpi--success .dashboard__kpi-icon {
+  color: var(--grc-success);
+}
+
+.dashboard__kpi--warning .dashboard__kpi-icon {
+  color: var(--grc-warning);
+}
+
+.dashboard__chart-card {
+  background: var(--grc-bg-elevated);
+  padding: var(--grc-space-8);
+  border-radius: var(--grc-radius-xl);
+  border: 1px solid var(--grc-border);
+  box-shadow: var(--grc-shadow);
+}
+
+.dashboard__chart-title {
+  margin: 0 0 var(--grc-space-6);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--grc-text-primary);
+}
+
+.dashboard__chart-wrap {
+  min-height: 300px;
+}

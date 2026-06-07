@@ -1,0 +1,66 @@
+# GRC Platform — Backend Python Dependencies
+# Governance, Risk & Compliance Platform
+# Django stack — do NOT add Flask or unrelated packages here
+
+# %% Core Django %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Django==5.2.14
+asgiref==3.11.1
+sqlparse==0.5.5
+
+# %% REST API %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+djangorestframework==3.17.1
+djangorestframework-simplejwt==5.5.1
+# PyJWT==2.12.0 — CVE-2026-32597 affects <=2.11.0; avoid 2.12.1 (PYSEC-2025-183)
+PyJWT==2.12.0
+drf-spectacular==0.29.0
+
+# %% CORS & Filtering %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+django-cors-headers==4.9.0
+django-filter==25.2
+django-extensions==4.1
+django-csp==4.0              # Content-Security-Policy headers (T-105)
+
+# %% Database %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+# mysqlclient needs C headers — use PyMySQL (pure Python) for Railway/cloud
+PyMySQL==1.1.2
+django-redis==6.0.0          # Redis cache backend (used when REDIS_URL is set)
+cryptography==46.0.7   # Required by PyMySQL for caching_sha2_password auth (MySQL 8+)
+
+# %% Excel / CSV %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+openpyxl==3.1.5
+et_xmlfile==2.0.0
+
+# %% HTTP utilities %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+requests==2.33.1
+certifi==2026.2.25
+charset-normalizer==3.4.7
+idna==3.15                  # CVE-2026-45409 (idna.encode() bypass) — was 3.11
+urllib3==2.7.0              # PYSEC-2026-141/142 — was 2.6.3
+
+# %% Timezone %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+tzdata==2025.3
+
+# %% Dev / Seed data %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Faker==40.13.0
+
+# %% Testing %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+pytest>=7.0           # Test runner
+pytest-django>=4.5    # Django integration for pytest
+factory-boy>=3.3      # Test fixtures / model factories
+pytest-cov>=4.0       # Coverage reporting
+
+# %% Environment / Config %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+python-decouple==3.8        # Read settings from .env file
+
+# %% Task Queue %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+celery==5.6.3             # Distributed task queue
+redis==5.2.1              # Redis client (Celery broker + result backend)
+
+# %% Production / Deployment %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+gunicorn==25.3.0          # WSGI server for Railway/Render
+whitenoise==6.12.0         # Serve static files without extra config
+dj-database-url==3.1.2    # Parse DATABASE_URL environment variable
+pdfplumber==0.11.9
+
+# %% Observability %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+sentry-sdk[django]>=2.0   # Error tracking + performance monitoring

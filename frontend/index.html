@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سهيل — منصة GRC متكاملة</title>
+    <meta name="description" content="سهيل — أول منصة GRC عربية متكاملة للامتثال السيبراني. NCA ECC + SAMA CSF + ISO 27001 + NIST CSF.">
+    <meta property="og:title" content="سهيل — منصة GRC متكاملة">
+    <meta property="og:description" content="أول منصة GRC عربية مبنية للسوق السعودي">
+    <style>
+      html { scroll-behavior: smooth; }
+      ::selection { background: rgba(46, 117, 182, 0.25); color: inherit; }
+      * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    </style>
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+    
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https: http://127.0.0.1:8000 http://localhost:8000 ws://localhost:5173 ws://127.0.0.1:8000 blob: wss://localhost:5173 wss://127.0.0.1:8000; media-src 'self' blob:; object-src 'self' blob:; frame-src 'self' blob:; base-uri 'self'; form-action 'self'; worker-src 'self' blob: data:; child-src 'self' blob:;">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Initial loading screen — replaced automatically when React mounts -->
+      <div id="initial-loader" style="
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #f8fafc;
+        font-family: Arial, sans-serif;
+      ">
+        <svg viewBox="0 0 160 160" width="64" height="64" style="margin-bottom: 16px;">
+          <rect width="160" height="160" rx="28" fill="#0F2440"/>
+          <path d="M80 20 L125 42 L125 88 Q125 122 80 138 Q35 122 35 88 L35 42 Z" fill="none" stroke="#D4A843" stroke-width="2" opacity="0.7"/>
+          <path d="M80 28 L118 47 L118 85 Q118 115 80 130 Q42 115 42 85 L42 47 Z" fill="none" stroke="#3B7DD8" stroke-width="1.5" opacity="0.8"/>
+          <path d="M80 50 L84 60 L94 56 L89 65 L99 70 L89 75 L94 84 L84 80 L80 90 L76 80 L66 84 L71 75 L61 70 L71 65 L66 56 L76 60 Z" fill="#D4A843"/>
+        </svg>
+        <div style="color: #1E3A5F; font-size: 20px; font-weight: 600; margin-bottom: 4px;">سهيل</div>
+        <div style="color: #94a3b8; font-size: 12px;">جاري التحميل...</div>
+        <div style="
+          margin-top: 20px;
+          width: 120px;
+          height: 3px;
+          background: #e2e8f0;
+          border-radius: 3px;
+          overflow: hidden;
+        ">
+          <div style="
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, #2E75B6, #D4A843);
+            border-radius: 3px;
+            animation: suhail-loading 1.5s ease-in-out infinite;
+          "></div>
+        </div>
+        <style>
+          @keyframes suhail-loading {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(350%); }
+          }
+          @media (prefers-color-scheme: dark) {
+            #initial-loader { background: #0f172a !important; }
+            #initial-loader > div:nth-child(2) { color: #e2e8f0 !important; }
+          }
+        </style>
+      </div>
+    </div>
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('crms_theme');
+          var lang = localStorage.getItem('crms_lang');
+          if (theme === 'dark' || theme === 'light') {
+            document.documentElement.setAttribute('data-theme', theme);
+            if (theme === 'dark') document.documentElement.classList.add('dark');
+          }
+          if (lang === 'ar' || lang === 'en') {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

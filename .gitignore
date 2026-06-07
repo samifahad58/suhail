@@ -1,0 +1,81 @@
+node_modules/
+venv/
+.venv/
+env/
+*.pyc
+__pycache__/
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+# User-uploaded media files
+backend/media/
+# Django collectstatic output (built artifact, never commit)
+backend/staticfiles/
+staticfiles/
+# Environment files — never commit secrets
+.env
+.env.local
+.env.production
+.env.*
+!.env.example
+!.env.docker
+# Coverage reports
+backend/.coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Build outputs
+dist/
+build/
+.next/
+.nuxt/
+out/
+.turbo/
+.vite/
+# IDE & editor & local agent state
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+# Logs & temp
+*.log
+logs/
+tmp/
+temp/
+.cache/
+# One-off PDF previews generated during design review (Playwright save_*_preview specs).
+# The specs are deleted after each review pass; ignore the artefacts they leave behind.
+*-preview.pdf
+# Stray Windows null-device redirects
+nul
+# Private keys & credentials (defensive — should never be present)
+*.pem
+*.key
+*.p12
+credentials*.json
+service-account*.json
+
+# Personal notes / academic work — not part of the repo
+paper-extraction.md
+
+# Pre-refactor backup snapshots — TODO(Phase-4): delete if landing pages stable
+frontend/src/pages/landing_backup/
+
+# DB dumps from management commands (e.g. pre-iso-migration JSON snapshots).
+# Keep locally for rollback during the migration; never commit.
+backups/
+
+# SQLite DB files (test/local snapshots) — never commit
+*.db
+
+# Paper / academic artefacts — kept locally, not part of the repo
+Suhail-Paper-IEEE-Final.docx
+docs/_docx_extract.txt
+

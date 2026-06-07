@@ -1,0 +1,116 @@
+version: '3.8'
+
+services:
+  # -- MySQL Database --
+  db:
+    image: mysql:8.0
+    container_name: crms-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-crms_root_2026}
+      MYSQL_DATABASE: ${DB_NAME:-crms_db}
+      MYSQL_USER: ${DB_USER:-crms_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-crms_pass_2026}
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-crms_root_2026}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - crms-network
+
+  # -- Redis Cache --
+  redis:
+    image: redis:7-alpine
+    container_name: crms-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - crms-network
+
+  # -- Django Backend --
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: crms-backend
+    restart: unless-stopped
+    environment:
+      - DEBUG=${DEBUG:-True}
+      - SECRET_KEY=${SECRET_KEY:-django-insecure-docker-dev-key-change-in-production}
+      - DATABASE_URL=mysql://${DB_USER:-crms_user}:${DB_PASSWORD:-crms_pass_2026}@db:3306/${DB_NAME:-crms_db}
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=${DB_NAME:-crms_db}
+      - DB_USER=${DB_USER:-crms_user}
+      - DB_PASSWORD=${DB_PASSWORD:-crms_pass_2026}
+      - REDIS_URL=redis://redis:6379/0
+      - ALLOWED_HOSTS=localhost,127.0.0.1,backend,0.0.0.0
+      - CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+      - CSRF_TRUSTED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - backend_media:/app/media
+      - backend_static:/app/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "
+        echo 'Waiting for database...' &&
+        python manage.py migrate --noinput &&
+        python manage.py seed_crms_data 2>/dev/null || true &&
+        python manage.py seed_demo_data 2>/dev/null || true &&
+        python manage.py seed_policy_templates 2>/dev/null || true &&
+        echo 'Starting Django server...' &&
+        python manage.py runserver 0.0.0.0:8000
+      "
+    networks:
+      - crms-network
+
+  # -- React Frontend --
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: crms-frontend
+    restart: unless-stopped
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - crms-network
+
+volumes:
+  mysql_data:
+  redis_data:
+  backend_media:
+  backend_static:
+
+networks:
+  crms-network:
+    driver: bridge
