@@ -10,9 +10,9 @@ sqlparse==0.5.5
 # %% REST API %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 djangorestframework==3.17.1
 djangorestframework-simplejwt==5.5.1
-# PyJWT==2.12.0 — CVE-2026-32597 affects <=2.11.0; avoid 2.12.1 (PYSEC-2025-183)
-PyJWT==2.12.0
-drf-spectacular==0.29.0
+# PyJWT==2.13.0 — CVE-2026-32597 affects <=2.11.0; avoid 2.12.1 (PYSEC-2025-183)
+PyJWT==2.13.0
+drf-spectacular==0.30.0
 
 # %% CORS & Filtering %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 django-cors-headers==4.9.0
@@ -22,7 +22,7 @@ django-csp==4.0              # Content-Security-Policy headers (T-105)
 
 # %% Database %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 # mysqlclient needs C headers — use PyMySQL (pure Python) for Railway/cloud
-PyMySQL==1.1.2
+PyMySQL==1.2.0
 django-redis==6.0.0          # Redis cache backend (used when REDIS_URL is set)
 cryptography==46.0.7   # Required by PyMySQL for caching_sha2_password auth (MySQL 8+)
 
@@ -31,17 +31,17 @@ openpyxl==3.1.5
 et_xmlfile==2.0.0
 
 # %% HTTP utilities %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-requests==2.33.1
-certifi==2026.2.25
-charset-normalizer==3.4.7
-idna==3.15                  # CVE-2026-45409 (idna.encode() bypass) — was 3.11
+requests==2.34.2
+certifi==2026.6.17
+charset-normalizer==3.4.9
+idna==3.18                  # CVE-2026-45409 (idna.encode() bypass) — was 3.11
 urllib3==2.7.0              # PYSEC-2026-141/142 — was 2.6.3
 
 # %% Timezone %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 tzdata==2025.3
 
 # %% Dev / Seed data %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Faker==40.13.0
+Faker==40.28.1
 
 # %% Testing %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 pytest>=7.0           # Test runner
@@ -60,7 +60,7 @@ redis==5.2.1              # Redis client (Celery broker + result backend)
 gunicorn==25.3.0          # WSGI server for Railway/Render
 whitenoise==6.12.0         # Serve static files without extra config
 dj-database-url==3.1.2    # Parse DATABASE_URL environment variable
-pdfplumber==0.11.9
+pdfplumber==0.11.10
 
 # %% Observability %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 sentry-sdk[django]>=2.0   # Error tracking + performance monitoring
